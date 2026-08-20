@@ -450,5 +450,20 @@
 
         );
 
+// Abre a janela de dicas
+function abrirDicas() {
+
+    document.getElementById("modalDicas").style.display = "block";
+
+}
+
+
+// Fecha a janela de dicas
+function fecharDicas() {
+
+    document.getElementById("modalDicas").style.display = "none";
+
+}
+
 
     atualizarTela();
