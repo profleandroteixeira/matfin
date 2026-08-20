@@ -238,28 +238,193 @@
         </div>
 
 
-        <!-- DICA FINANCEIRA -->
+       <!-- DICAS DE EDUCAÇÃO FINANCEIRA -->
 
-        <div class="section">
+<div class="section">
 
-            <h2>Dica financeira</h2>
+    <h2>Educação financeira</h2>
 
-            <div class="dica">
+    <button
+        type="button"
+        class="btn-dicas"
+        onclick="abrirDicas()"
+    >
+        Ver 10 dicas financeiras
+    </button>
 
-                <strong>
-                    Necessidade ou desejo?
-                </strong>
+</div>
+
+
+<!-- MODAL DAS DICAS -->
+
+<div
+    id="modalDicas"
+    class="modal"
+>
+
+    <div class="modal-conteudo">
+
+        <div class="modal-cabecalho">
+
+            <h2>
+                10 dicas de Educação Financeira
+            </h2>
+
+            <button
+                type="button"
+                class="btn-fechar"
+                onclick="fecharDicas()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="lista-dicas">
+
+            <div class="dica-item">
+
+                <strong>1. Conheça seus gastos</strong>
 
                 <p>
-                    Antes de realizar uma compra,
-                    pergunte: "Eu realmente preciso
-                    disso ou apenas quero?"
+                    Anote tudo o que você gasta.
+                    Pequenas despesas também fazem
+                    diferença no final do mês.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>2. Diferencie necessidade e desejo</strong>
+
+                <p>
+                    Antes de comprar, pergunte se
+                    aquilo é realmente necessário ou
+                    apenas algo que você deseja.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>3. Faça um orçamento</strong>
+
+                <p>
+                    Planeje quanto dinheiro entra e
+                    quanto pode ser gasto durante o mês.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>4. Evite gastar mais do que ganha</strong>
+
+                <p>
+                    Gastar acima da sua renda pode
+                    gerar dívidas e comprometer seu futuro.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>5. Compare preços</strong>
+
+                <p>
+                    Antes de comprar, pesquise.
+                    O mesmo produto pode ter preços
+                    diferentes em lugares diferentes.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>6. Cuidado com compras por impulso</strong>
+
+                <p>
+                    Espere antes de comprar algo que
+                    não estava planejado. Muitas vezes,
+                    depois de algum tempo, você percebe
+                    que não precisava daquele produto.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>7. Crie uma reserva financeira</strong>
+
+                <p>
+                    Sempre que possível, guarde uma
+                    parte do dinheiro para situações
+                    inesperadas.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>8. Entenda os juros</strong>
+
+                <p>
+                    Juros podem trabalhar a seu favor
+                    quando você investe, mas podem
+                    aumentar muito uma dívida.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>9. Estabeleça metas</strong>
+
+                <p>
+                    Defina objetivos financeiros,
+                    como comprar um computador,
+                    fazer uma viagem ou pagar um curso.
+                </p>
+
+            </div>
+
+
+            <div class="dica-item">
+
+                <strong>10. Pense no futuro</strong>
+
+                <p>
+                    Educação financeira não é apenas
+                    controlar o dinheiro de hoje.
+                    É também planejar o seu futuro.
                 </p>
 
             </div>
 
         </div>
 
+
+        <button
+            type="button"
+            class="btn-fechar-modal"
+            onclick="fecharDicas()"
+        >
+            Fechar
+        </button>
+
+    </div>
+
+</div>
 
     </div>
 
