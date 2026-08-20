@@ -1,0 +1,415 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    color: #333;
+    font-size: 14px;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+header {
+    background: #1f6f4a;
+    color: white;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 12px;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 15px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    padding: 12px 8px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: normal;
+}
+
+.valor {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.entrada {
+    color: #1f8f55;
+}
+
+.saida {
+    color: #d64545;
+}
+
+.saldo {
+    color: #2463a5;
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.section {
+    background: white;
+    padding: 16px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+.section h2 {
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.botao-container {
+    grid-column: span 2;
+}
+
+button {
+    background: #1f6f4a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #175638;
+}
+
+
+/* =========================
+   MOVIMENTAÇÕES
+========================= */
+
+.movimentacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.movimentacao:last-child {
+    border-bottom: none;
+}
+
+.descricao {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.categoria {
+    color: #777;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.valor-movimento {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.btn-excluir {
+    background: #d64545;
+    padding: 5px 7px;
+    margin-left: 5px;
+    font-size: 10px;
+}
+
+
+/* =========================
+   BARRAS
+========================= */
+
+.barra-container {
+    margin-bottom: 12px;
+}
+
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.barra {
+    width: 100%;
+    height: 12px;
+    background: #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: #1f6f4a;
+}
+
+
+/* =========================
+   DICA
+========================= */
+
+.dica {
+    background: #fff8dc;
+    border-left: 4px solid #e0b000;
+    padding: 12px;
+    border-radius: 6px;
+    line-height: 1.4;
+    font-size: 12px;
+}
+
+.dica p {
+    margin-top: 4px;
+}
+
+.vazio {
+    color: #777;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   CELULAR
+================================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 8px;
+        margin: 10px auto;
+    }
+
+    header {
+        padding: 14px 8px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header p {
+        font-size: 11px;
+    }
+
+    /* CARDS PEQUENOS E NA MESMA LINHA */
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        padding: 9px 4px;
+        border-radius: 7px;
+    }
+
+    .card h3 {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .valor {
+        font-size: 14px;
+    }
+
+    /* SEÇÕES */
+
+    .section {
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 7px;
+    }
+
+    .section h2 {
+        font-size: 15px;
+        margin-bottom: 11px;
+    }
+
+    /* FORMULÁRIO */
+
+    form {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .botao-container {
+        grid-column: span 1;
+    }
+
+    .campo label {
+        font-size: 11px;
+    }
+
+    .campo input,
+    .campo select {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    /* MOVIMENTAÇÕES */
+
+    .movimentacao {
+        padding: 8px 0;
+    }
+
+    .descricao {
+        font-size: 12px;
+    }
+
+    .categoria {
+        font-size: 10px;
+    }
+
+    .valor-movimento {
+        font-size: 11px;
+    }
+
+    .btn-excluir {
+        font-size: 9px;
+        padding: 4px 6px;
+    }
+
+    /* BARRAS */
+
+    .barra-info {
+        font-size: 11px;
+    }
+
+    .barra {
+        height: 10px;
+    }
+
+    /* DICA */
+
+    .dica {
+        padding: 10px;
+        font-size: 11px;
+    }
+}
+
+
+/* ==================================================
+   CELULAR MUITO PEQUENO
+================================================== */
+
+@media (max-width: 380px) {
+
+    .cards {
+        gap: 4px;
+    }
+
+    .card {
+        padding: 8px 2px;
+    }
+
+    .card h3 {
+        font-size: 9px;
+    }
+
+    .valor {
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 0 6px;
+    }
+
+    .section {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+}
