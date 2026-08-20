@@ -433,8 +433,7 @@ button:hover {
 ========================= */
 
 .modal {
-
-    display: none;
+    display: none !important;
 
     position: fixed;
 
