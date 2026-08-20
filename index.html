@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Meu Controle Financeiro</title>
 
+
     <style>
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,77 +22,118 @@
             font-family: Arial, sans-serif;
         }
 
+
         body {
             background: #f4f6f8;
             color: #333;
+            font-size: 16px;
         }
+
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
 
         header {
             background: #1f6f4a;
             color: white;
-            padding: 25px;
+            padding: 24px 20px;
             text-align: center;
         }
 
+
         header h1 {
-            margin-bottom: 8px;
+            font-size: 28px;
+            margin-bottom: 6px;
         }
+
+
+        header p {
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
 
         .container {
             max-width: 1100px;
-            margin: 30px auto;
+            margin: 25px auto;
             padding: 0 20px;
         }
+
+
+        /* =========================
+           CARDS
+        ========================= */
 
         .cards {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 25px;
+            gap: 18px;
+            margin-bottom: 20px;
         }
+
 
         .card {
             background: white;
-            padding: 20px;
+            padding: 18px;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
+
         .card h3 {
-            font-size: 15px;
+            font-size: 14px;
             color: #666;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
+
         .valor {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
         }
+
 
         .entrada {
             color: #1f8f55;
         }
 
+
         .saida {
             color: #d64545;
         }
+
 
         .saldo {
             color: #2463a5;
         }
 
+
+        /* =========================
+           SEÇÕES
+        ========================= */
+
         .section {
             background: white;
-            padding: 25px;
+            padding: 22px;
             border-radius: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
+
         .section h2 {
-            margin-bottom: 20px;
-            color: #333;
+            margin-bottom: 18px;
+            font-size: 20px;
         }
+
+
+        /* =========================
+           FORMULÁRIO
+        ========================= */
 
         form {
             display: grid;
@@ -92,180 +141,563 @@
             gap: 15px;
         }
 
+
         .campo {
             display: flex;
             flex-direction: column;
         }
 
+
         .campo label {
             margin-bottom: 6px;
             font-weight: bold;
+            font-size: 14px;
         }
+
 
         .campo input,
         .campo select {
-            padding: 12px;
+
+            width: 100%;
+
+            padding: 11px;
+
             border: 1px solid #ccc;
+
             border-radius: 7px;
-            font-size: 15px;
+
+            font-size: 16px;
+
+            background: white;
         }
+
 
         .botao-container {
             grid-column: span 2;
         }
 
+
         button {
+
             background: #1f6f4a;
+
             color: white;
+
             border: none;
-            padding: 13px 20px;
+
+            padding: 12px 18px;
+
             border-radius: 7px;
+
             cursor: pointer;
+
             font-size: 15px;
         }
+
 
         button:hover {
             background: #175638;
         }
 
+
+        /* =========================
+           MOVIMENTAÇÕES
+        ========================= */
+
         .movimentacao {
+
             display: flex;
+
             justify-content: space-between;
+
             align-items: center;
-            padding: 15px 0;
+
+            gap: 15px;
+
+            padding: 13px 0;
+
             border-bottom: 1px solid #eee;
         }
+
 
         .movimentacao:last-child {
             border-bottom: none;
         }
 
+
         .descricao {
             font-weight: bold;
         }
 
+
         .categoria {
+
             color: #777;
+
             font-size: 13px;
+
             margin-top: 4px;
         }
+
 
         .valor-movimento {
             font-weight: bold;
         }
 
+
         .btn-excluir {
+
             background: #d64545;
-            padding: 7px 10px;
-            margin-left: 10px;
+
+            padding: 6px 9px;
+
+            margin-left: 8px;
+
             font-size: 12px;
         }
+
 
         .btn-excluir:hover {
             background: #a83232;
         }
 
+
+        /* =========================
+           BARRAS
+        ========================= */
+
         .barra-container {
             margin-bottom: 15px;
         }
 
+
         .barra-info {
+
             display: flex;
+
             justify-content: space-between;
+
+            gap: 10px;
+
             margin-bottom: 5px;
+
+            font-size: 14px;
         }
 
+
         .barra {
+
             width: 100%;
-            height: 18px;
+
+            height: 16px;
+
             background: #e5e5e5;
+
             border-radius: 10px;
+
             overflow: hidden;
         }
 
+
         .barra-preenchida {
+
             height: 100%;
+
             background: #1f6f4a;
         }
 
+
+        /* =========================
+           DICA
+        ========================= */
+
         .dica {
+
             background: #fff8dc;
+
             border-left: 5px solid #e0b000;
-            padding: 20px;
+
+            padding: 16px;
+
             border-radius: 8px;
+
             line-height: 1.5;
+
+            font-size: 14px;
         }
+
+
+        .dica p {
+            margin-top: 5px;
+        }
+
 
         .vazio {
+
             color: #777;
+
             text-align: center;
+
             padding: 20px;
         }
 
-        @media (max-width: 700px) {
+
+        /* ==================================================
+           TABLETS
+        ================================================== */
+
+        @media (max-width: 800px) {
 
             .cards {
-                grid-template-columns: 1fr;
+
+                grid-template-columns: 1fr 1fr;
+
             }
+
+
+            .cards .card:last-child {
+
+                grid-column: span 2;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           CELULAR
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                font-size: 14px;
+            }
+
+
+            header {
+
+                padding: 18px 15px;
+
+            }
+
+
+            header h1 {
+
+                font-size: 22px;
+
+            }
+
+
+            header p {
+
+                font-size: 13px;
+
+            }
+
+
+            .container {
+
+                margin: 15px auto;
+
+                padding: 0 12px;
+
+            }
+
+
+            /* CARDS */
+
+            .cards {
+
+                grid-template-columns: 1fr 1fr;
+
+                gap: 10px;
+
+                margin-bottom: 15px;
+
+            }
+
+
+            .cards .card:last-child {
+
+                grid-column: span 2;
+
+            }
+
+
+            .card {
+
+                padding: 14px;
+
+                border-radius: 10px;
+
+            }
+
+
+            .card h3 {
+
+                font-size: 12px;
+
+            }
+
+
+            .valor {
+
+                font-size: 19px;
+
+            }
+
+
+            /* SEÇÕES */
+
+            .section {
+
+                padding: 16px;
+
+                margin-bottom: 15px;
+
+                border-radius: 10px;
+
+            }
+
+
+            .section h2 {
+
+                font-size: 17px;
+
+                margin-bottom: 15px;
+
+            }
+
+
+            /* FORMULÁRIO */
 
             form {
+
                 grid-template-columns: 1fr;
+
+                gap: 12px;
+
             }
+
 
             .botao-container {
+
                 grid-column: span 1;
+
             }
 
-            .movimentacao {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
+
+            .campo label {
+
+                font-size: 13px;
+
             }
+
+
+            .campo input,
+            .campo select {
+
+                padding: 10px;
+
+                font-size: 16px;
+
+            }
+
+
+            button {
+
+                width: 100%;
+
+                padding: 11px;
+
+            }
+
+
+            /* MOVIMENTAÇÕES */
+
+            .movimentacao {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 8px;
+
+                padding: 12px 0;
+
+            }
+
+
+            .movimentacao > div:last-child {
+
+                width: 100%;
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: space-between;
+
+            }
+
+
+            .btn-excluir {
+
+                margin-left: 5px;
+
+            }
+
+
+            /* CATEGORIAS */
+
+            .barra-info {
+
+                font-size: 13px;
+
+            }
+
+
+            .barra {
+
+                height: 14px;
+
+            }
+
+
+            /* DICA */
+
+            .dica {
+
+                padding: 13px;
+
+                font-size: 13px;
+
+            }
+
         }
+
+
+        /* ==================================================
+           CELULARES MUITO PEQUENOS
+        ================================================== */
+
+        @media (max-width: 380px) {
+
+            header h1 {
+
+                font-size: 20px;
+
+            }
+
+
+            .container {
+
+                padding: 0 8px;
+
+            }
+
+
+            .card {
+
+                padding: 11px;
+
+            }
+
+
+            .valor {
+
+                font-size: 17px;
+
+            }
+
+
+            .section {
+
+                padding: 13px;
+
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
+
 <header>
+
     <h1>Meu Controle Financeiro</h1>
+
     <p>Educação financeira básica</p>
+
 </header>
+
 
 <div class="container">
 
+
     <!-- RESUMO -->
+
     <div class="cards">
 
         <div class="card">
+
             <h3>Entradas</h3>
-            <div id="totalEntradas" class="valor entrada">
+
+            <div
+                id="totalEntradas"
+                class="valor entrada"
+            >
                 R$ 0,00
             </div>
+
         </div>
 
+
         <div class="card">
+
             <h3>Gastos</h3>
-            <div id="totalSaidas" class="valor saida">
+
+            <div
+                id="totalSaidas"
+                class="valor saida"
+            >
                 R$ 0,00
             </div>
+
         </div>
 
+
         <div class="card">
+
             <h3>Saldo</h3>
-            <div id="saldo" class="valor saldo">
+
+            <div
+                id="saldo"
+                class="valor saldo"
+            >
                 R$ 0,00
             </div>
+
         </div>
 
     </div>
 
+
+
     <!-- FORMULÁRIO -->
+
     <div class="section">
 
         <h2>Adicionar movimentação</h2>
 
+
         <form id="formulario">
+
 
             <div class="campo">
 
@@ -287,6 +719,7 @@
 
             </div>
 
+
             <div class="campo">
 
                 <label for="categoria">
@@ -296,17 +729,25 @@
                 <select id="categoria">
 
                     <option>Alimentação</option>
+
                     <option>Transporte</option>
+
                     <option>Lazer</option>
+
                     <option>Educação</option>
+
                     <option>Saúde</option>
+
                     <option>Compras</option>
+
                     <option>Moradia</option>
+
                     <option>Outros</option>
 
                 </select>
 
             </div>
+
 
             <div class="campo">
 
@@ -322,6 +763,7 @@
                 >
 
             </div>
+
 
             <div class="campo">
 
@@ -340,215 +782,296 @@
 
             </div>
 
+
             <div class="botao-container">
 
                 <button type="submit">
+
                     + Adicionar movimentação
+
                 </button>
 
             </div>
+
 
         </form>
 
     </div>
 
+
+
     <!-- MOVIMENTAÇÕES -->
+
     <div class="section">
 
         <h2>Últimas movimentações</h2>
 
+
         <div id="listaMovimentacoes">
 
             <div class="vazio">
+
                 Nenhuma movimentação cadastrada.
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- GASTOS POR CATEGORIA -->
+
+
+    <!-- GASTOS -->
+
     <div class="section">
 
         <h2>Gastos por categoria</h2>
 
+
         <div id="categorias">
+
             <div class="vazio">
+
                 Ainda não existem gastos.
+
             </div>
+
         </div>
 
     </div>
 
+
+
     <!-- DICA -->
+
     <div class="section">
 
         <h2>Dica financeira</h2>
 
+
         <div class="dica">
 
-            <strong>Necessidade ou desejo?</strong>
+            <strong>
+                Necessidade ou desejo?
+            </strong>
 
             <p>
-                Antes de realizar uma compra, pergunte:
-                "Eu realmente preciso disso ou apenas quero?"
+                Antes de realizar uma compra,
+                pergunte: "Eu realmente preciso
+                disso ou apenas quero?"
             </p>
 
         </div>
 
     </div>
 
+
 </div>
+
 
 
 <script>
 
-    // Recupera os dados salvos no navegador
+
     let movimentacoes =
-        JSON.parse(localStorage.getItem("movimentacoes")) || [];
+
+        JSON.parse(
+            localStorage.getItem("movimentacoes")
+        ) || [];
 
 
-    // Formata valores para Real brasileiro
+
     function formatarMoeda(valor) {
 
-        return valor.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+        return valor.toLocaleString(
+
+            "pt-BR",
+
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+
+        );
 
     }
 
 
-    // Atualiza todos os dados da tela
+
     function atualizarTela() {
 
         let entradas = 0;
+
         let saidas = 0;
 
-        // Calcula entradas e saídas
-        movimentacoes.forEach(function(movimento) {
 
-            if (movimento.tipo === "entrada") {
+        movimentacoes.forEach(
 
-                entradas += movimento.valor;
+            function(movimento) {
 
-            } else {
+                if (
+                    movimento.tipo === "entrada"
+                ) {
 
-                saidas += movimento.valor;
+                    entradas += movimento.valor;
+
+                } else {
+
+                    saidas += movimento.valor;
+
+                }
 
             }
 
-        });
-
-        let saldoAtual = entradas - saidas;
+        );
 
 
-        // Atualiza os cards
-        document.getElementById("totalEntradas").textContent =
+        let saldoAtual =
+            entradas - saidas;
+
+
+        document.getElementById(
+            "totalEntradas"
+        ).textContent =
             formatarMoeda(entradas);
 
-        document.getElementById("totalSaidas").textContent =
+
+        document.getElementById(
+            "totalSaidas"
+        ).textContent =
             formatarMoeda(saidas);
 
-        document.getElementById("saldo").textContent =
+
+        document.getElementById(
+            "saldo"
+        ).textContent =
             formatarMoeda(saldoAtual);
 
 
-        // Atualiza lista
         mostrarMovimentacoes();
 
-
-        // Atualiza categorias
         mostrarCategorias();
 
     }
 
 
-    // Mostra as movimentações
+
     function mostrarMovimentacoes() {
 
         const lista =
-            document.getElementById("listaMovimentacoes");
+            document.getElementById(
+                "listaMovimentacoes"
+            );
+
 
         lista.innerHTML = "";
 
 
-        if (movimentacoes.length === 0) {
+        if (
+            movimentacoes.length === 0
+        ) {
 
             lista.innerHTML =
-                '<div class="vazio">Nenhuma movimentação cadastrada.</div>';
+                '<div class="vazio">' +
+                'Nenhuma movimentação cadastrada.' +
+                '</div>';
 
             return;
+
         }
 
 
-        // Mostra as mais recentes primeiro
         const listaInvertida =
             [...movimentacoes].reverse();
 
 
-        listaInvertida.forEach(function(movimento) {
+        listaInvertida.forEach(
 
-            const div =
-                document.createElement("div");
-
-            div.className = "movimentacao";
+            function(movimento) {
 
 
-            const sinal =
-                movimento.tipo === "entrada" ? "+" : "-";
+                const div =
+                    document.createElement("div");
 
 
-            const classe =
-                movimento.tipo === "entrada"
-                    ? "entrada"
-                    : "saida";
+                div.className =
+                    "movimentacao";
 
 
-            div.innerHTML = `
+                const sinal =
+                    movimento.tipo === "entrada"
+                        ? "+"
+                        : "-";
 
-                <div>
 
-                    <div class="descricao">
-                        ${movimento.descricao}
+                const classe =
+                    movimento.tipo === "entrada"
+                        ? "entrada"
+                        : "saida";
+
+
+                div.innerHTML = `
+
+                    <div>
+
+                        <div class="descricao">
+
+                            ${movimento.descricao}
+
+                        </div>
+
+                        <div class="categoria">
+
+                            ${movimento.categoria}
+
+                        </div>
+
                     </div>
 
-                    <div class="categoria">
-                        ${movimento.categoria}
+
+                    <div>
+
+                        <span
+                            class="valor-movimento ${classe}"
+                        >
+
+                            ${sinal}
+                            ${formatarMoeda(movimento.valor)}
+
+                        </span>
+
+
+                        <button
+                            class="btn-excluir"
+                            onclick="excluirMovimentacao(${movimento.id})"
+                        >
+
+                            Excluir
+
+                        </button>
+
                     </div>
 
-                </div>
-
-                <div>
-
-                    <span class="valor-movimento ${classe}">
-                        ${sinal} ${formatarMoeda(movimento.valor)}
-                    </span>
-
-                    <button
-                        class="btn-excluir"
-                        onclick="excluirMovimentacao(${movimento.id})"
-                    >
-                        Excluir
-                    </button>
-
-                </div>
-
-            `;
+                `;
 
 
-            lista.appendChild(div);
+                lista.appendChild(div);
 
-        });
+            }
+
+        );
 
     }
 
 
-    // Mostra os gastos agrupados por categoria
+
     function mostrarCategorias() {
 
         const container =
-            document.getElementById("categorias");
+            document.getElementById(
+                "categorias"
+            );
+
 
         container.innerHTML = "";
 
@@ -556,103 +1079,134 @@
         const gastos = {};
 
 
-        movimentacoes.forEach(function(movimento) {
+        movimentacoes.forEach(
 
-            if (movimento.tipo === "saida") {
+            function(movimento) {
 
-                if (!gastos[movimento.categoria]) {
+                if (
+                    movimento.tipo === "saida"
+                ) {
 
-                    gastos[movimento.categoria] = 0;
+                    if (
+                        !gastos[movimento.categoria]
+                    ) {
+
+                        gastos[movimento.categoria] =
+                            0;
+
+                    }
+
+
+                    gastos[movimento.categoria] +=
+                        movimento.valor;
 
                 }
 
-                gastos[movimento.categoria] +=
-                    movimento.valor;
-
             }
 
-        });
+        );
 
 
         const categorias =
             Object.keys(gastos);
 
 
-        if (categorias.length === 0) {
+        if (
+            categorias.length === 0
+        ) {
 
             container.innerHTML =
-                '<div class="vazio">Ainda não existem gastos.</div>';
+                '<div class="vazio">' +
+                'Ainda não existem gastos.' +
+                '</div>';
 
             return;
+
         }
 
 
         const totalGastos =
             Object.values(gastos)
                 .reduce(
-                    (total, valor) => total + valor,
+
+                    (total, valor) =>
+                        total + valor,
+
                     0
+
                 );
 
 
-        categorias.forEach(function(categoria) {
+        categorias.forEach(
 
-            const valor =
-                gastos[categoria];
-
-
-            const percentual =
-                (valor / totalGastos) * 100;
+            function(categoria) {
 
 
-            const div =
-                document.createElement("div");
-
-            div.className = "barra-container";
+                const valor =
+                    gastos[categoria];
 
 
-            div.innerHTML = `
-
-                <div class="barra-info">
-
-                    <span>
-                        ${categoria}
-                    </span>
-
-                    <strong>
-                        ${formatarMoeda(valor)}
-                    </strong>
-
-                </div>
-
-                <div class="barra">
-
-                    <div
-                        class="barra-preenchida"
-                        style="width: ${percentual}%"
-                    ></div>
-
-                </div>
-
-            `;
+                const percentual =
+                    (valor / totalGastos) * 100;
 
 
-            container.appendChild(div);
+                const div =
+                    document.createElement("div");
 
-        });
+
+                div.className =
+                    "barra-container";
+
+
+                div.innerHTML = `
+
+                    <div class="barra-info">
+
+                        <span>
+                            ${categoria}
+                        </span>
+
+                        <strong>
+                            ${formatarMoeda(valor)}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="barra">
+
+                        <div
+                            class="barra-preenchida"
+                            style="width: ${percentual}%"
+                        ></div>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(div);
+
+            }
+
+        );
 
     }
 
 
-    // Exclui uma movimentação
+
     function excluirMovimentacao(id) {
 
         movimentacoes =
-            movimentacoes.filter(function(movimento) {
+            movimentacoes.filter(
 
-                return movimento.id !== id;
+                function(movimento) {
 
-            });
+                    return movimento.id !== id;
+
+                }
+
+            );
 
 
         salvarDados();
@@ -662,86 +1216,122 @@
     }
 
 
-    // Salva os dados no navegador
+
     function salvarDados() {
 
         localStorage.setItem(
+
             "movimentacoes",
-            JSON.stringify(movimentacoes)
+
+            JSON.stringify(
+                movimentacoes
+            )
+
         );
 
     }
 
 
-    // Evento do formulário
+
     document
         .getElementById("formulario")
-        .addEventListener("submit", function(event) {
+        .addEventListener(
 
-            event.preventDefault();
+            "submit",
+
+            function(event) {
 
 
-            const tipo =
-                document.getElementById("tipo").value;
+                event.preventDefault();
 
-            const categoria =
-                document.getElementById("categoria").value;
 
-            const descricao =
-                document.getElementById("descricao").value;
+                const tipo =
+                    document.getElementById(
+                        "tipo"
+                    ).value;
 
-            const valor =
-                parseFloat(
-                    document.getElementById("valor").value
+
+                const categoria =
+                    document.getElementById(
+                        "categoria"
+                    ).value;
+
+
+                const descricao =
+                    document.getElementById(
+                        "descricao"
+                    ).value;
+
+
+                const valor =
+                    parseFloat(
+
+                        document.getElementById(
+                            "valor"
+                        ).value
+
+                    );
+
+
+                if (
+                    !descricao ||
+                    valor <= 0
+                ) {
+
+                    alert(
+                        "Preencha os dados corretamente."
+                    );
+
+                    return;
+
+                }
+
+
+                const novaMovimentacao = {
+
+                    id: Date.now(),
+
+                    tipo: tipo,
+
+                    categoria: categoria,
+
+                    descricao: descricao,
+
+                    valor: valor
+
+                };
+
+
+                movimentacoes.push(
+                    novaMovimentacao
                 );
 
 
-            if (!descricao || valor <= 0) {
+                salvarDados();
 
-                alert("Preencha os dados corretamente.");
+                atualizarTela();
 
-                return;
+
+                document.getElementById(
+                    "descricao"
+                ).value = "";
+
+
+                document.getElementById(
+                    "valor"
+                ).value = "";
 
             }
 
-
-            const novaMovimentacao = {
-
-                id: Date.now(),
-
-                tipo: tipo,
-
-                categoria: categoria,
-
-                descricao: descricao,
-
-                valor: valor
-
-            };
+        );
 
 
-            movimentacoes.push(
-                novaMovimentacao
-            );
-
-
-            salvarDados();
-
-            atualizarTela();
-
-
-            // Limpa o formulário
-            document.getElementById("descricao").value = "";
-
-            document.getElementById("valor").value = "";
-
-        });
-
-
-    // Carrega os dados ao abrir a página
     atualizarTela();
+
 
 </script>
 
+
 </body>
+
 </html>
